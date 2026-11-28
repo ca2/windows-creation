@@ -4,3 +4,7 @@
 [submodule "source"]
 	path = source
 	url = ../simple-source
+[submodule "port"]
+	path = port
+	url = ../../cpp-port/windows-simple-port
+	branch = main

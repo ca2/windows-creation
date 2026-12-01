@@ -1,20 +1,21 @@
 #!/usr/bin/env bash
 
-ca2_run_workspace_shell() {
-    unset -f ca2_run_workspace_shell
-    local checkout shell_script
-    checkout=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P) || return 1
-    shell_script="$checkout/operating_system/operating_system-windows/tool/shell"
-    if [[ ! -f "$shell_script" ]]; then
-        printf '%s\n' 'The Windows tool submodule is missing. Run git submodule update --init --recursive.' >&2
+run_project_shell() {
+    unset -f run_project_shell
+    local project entry
+    project=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P) || return 1
+    entry="${OPERATING_SYSTEM_TOOL_FOLDER:-$HOME/code/operating_system/tool}/posix/shell"
+    if [[ ! -r "$entry" ]]; then
+        printf 'Missing shared shell: %s. Set OPERATING_SYSTEM_TOOL_FOLDER to the shared tool checkout.\n' "$entry" >&2
         return 1
     fi
-
+    export PROJECT_ROOT_FOLDER="$project"
     if [[ ${BASH_SOURCE[0]} != "$0" ]]; then
-        . "$shell_script" "$@"
+        . "$entry" "$@"
     else
-        exec bash "$shell_script" "$@"
+        cd -- "$project" || return 1
+        exec bash "$entry" "$@"
     fi
 }
 
-ca2_run_workspace_shell "$@"
+run_project_shell "$@"

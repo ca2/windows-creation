@@ -1,4 +1,5 @@
 time-*/
+build/
 workspace.xml
 cmake-build-*/
 cmake-time-*/
